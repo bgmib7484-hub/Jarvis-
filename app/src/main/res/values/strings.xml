@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="accessibility_service_description">Allows Jarvis to inspect screen elements and perform safe, verified actions (tap, type, scroll, navigate) only when you ask. Banking, payment, authenticator, and password-manager apps are strictly blocked.</string>
+    <string name="wake_channel_name">Jarvis Wake Word</string>
+    <string name="wake_channel_description">Shows when Jarvis is listening locally for the wake phrase.</string>
+    <string name="wake_notification_title">Jarvis is standing by</string>
+    <string name="wake_notification_text">Say \"Hey Jarvis\" to start a voice conversation.</string>
+    <string name="wake_notification_listening_live">Jarvis live session active</string>
+    <string name="wake_notification_action_stop">Stop</string>
+    <string name="orb_content_desc_standby">Jarvis orb in standby. Tap to start listening.</string>
+    <string name="orb_content_desc_listening">Jarvis orb listening to your voice. Tap to stop.</string>
+    <string name="orb_content_desc_thinking">Jarvis orb processing your request.</string>
+    <string name="orb_content_desc_speaking">Jarvis orb speaking. Tap to interrupt.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_row_api_key">API Key</string>
+    <string name="settings_row_voice">Voice</string>
+    <string name="settings_row_wake_word">Wake Word</string>
+    <string name="settings_row_theme">Theme</string>
+    <string name="settings_row_phone_control">Phone Control</string>
+    <string name="action_save">Save</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_test_connection">Test Connection</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_deny">Cancel</string>
+    <string name="action_download_model">Download Wake Model</string>
+    <string name="action_open_accessibility">Open Accessibility Settings</string>
+    <string name="action_open_battery">Battery Optimization Settings</string>
+    <string name="action_open_notifications">Notification Settings</string>
+    <string name="action_enable_mic">Allow Microphone</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="status_standby">Standby</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_thinking">Thinking</string>
+    <string name="status_speaking">Speaking</string>
+    <string name="status_wake_active">Wake word active</string>
+    <string name="security_byok_warning">Your API key is encrypted with Android Keystore on this device and never written to logs or APK files. However, locally stored BYOK keys can potentially be extracted on a compromised device or reverse-engineered app. A backend proxy is recommended for production-grade secret protection.</string>
+    <string name="privacy_mic_disclosure">Microphone audio is captured locally only while wake word is enabled or during an active voice session. Wake-word detection runs offline on your device via Vosk; audio streams to Gemini Live only after activation.</string>
+    <string name="privacy_accessibility_disclosure">Accessibility access is optional and strictly controlled by you. Jarvis inspects on-screen elements only to fulfill explicit commands, treats all screen text as untrusted data, rejects stale element references, and hard-blocks banking, payment, wallet, authenticator, and password-manager apps plus password/PIN/card fields.</string>
+</resources>

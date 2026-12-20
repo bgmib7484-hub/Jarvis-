@@ -1,0 +1,51 @@
+name: Build Jarvis Debug APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Debug APK with standard AGP debug signing
+        run: |
+          if [ ! -f debug.keystore ]; then
+            cat > /tmp/ci-debug-signing.init.gradle <<'EOF'
+          allprojects {
+              afterEvaluate { project ->
+                  if (project.plugins.hasPlugin("com.android.application")) {
+                      project.android.buildTypes.debug.signingConfig = project.android.signingConfigs.getByName("debug")
+                  }
+              }
+          }
+          EOF
+            ./gradlew --init-script /tmp/ci-debug-signing.init.gradle :app:assembleDebug
+          else
+            ./gradlew :app:assembleDebug
+          fi
+
+      - name: Verify and prepare Jarvis-debug.apk
+        run: |
+          test -f app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Jarvis-debug.apk
+          ls -lh app/build/outputs/apk/debug/app-debug.apk Jarvis-debug.apk
+
+      - name: Upload Jarvis-debug.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jarvis-debug-apk
+          path: Jarvis-debug.apk

@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis",
+  "description": "Native Android personal voice assistant powered by Gemini Live API with a 3D Fibonacci orb, offline Vosk wake word, Telugu and English support, and safe Accessibility phone control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
